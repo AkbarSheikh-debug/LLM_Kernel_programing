@@ -1,0 +1,24 @@
+{
+    "terminal.integrated.profiles.windows": {
+        "CUDA (Lecture 3)": {
+            "path": "pwsh.exe",
+            "args": [
+                "-NoExit",
+                "-ExecutionPolicy", "RemoteSigned",
+                "-Command",
+                ". '${workspaceFolder}\\Lecture3\\setup-env.ps1'; Set-Location '${workspaceFolder}\\Lecture3'"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "CUDA (Lecture 3)",
+    "files.associations": {
+        "*.cu": "cpp",
+        "*.cuh": "cpp"
+    },
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/**",
+        "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/include"
+    ],
+    "C_Cpp.default.defines": ["__CUDACC__"],
+    "C_Cpp.default.cppStandard": "c++17"
+}
