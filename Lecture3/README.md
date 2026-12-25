@@ -79,4 +79,3 @@ Do not mix Windows executables with WSL/Linux commands. Keep the project and com
 - Softmax subtracts the row maximum for numerical stability. Each output thread redundantly scans its row, intentionally illustrating a naive design.
 - The sliding-window kernels do not reverse the filter. They implement cross-correlation, which is the convention commonly used by deep-learning convolution operators.
 - Max pooling uses non-overlapping windows with stride equal to `poolDim`; incomplete border windows are discarded by integer output-size division.
-- I have generated the source files but have not compiled them on your machine. Run them in your CUDA-enabled VS Code/WSL environment and share any compiler/runtime error if one appears.
