@@ -80,7 +80,7 @@ int main() {
                 (depth + threads.z - 1) / threads.z);
     volumeAdd3D<<<blocks, threads>>>(dA, dB, dC, depth, height, width);
     finishKernel();
-    CUDA_CHECK(cudaMemcpy(hC.data(), dC, bytes, cudaMemcpyDeviceToHost));
+    CUDA_CHECK(cudaMemcpy(hC.data(), dC, bytes, cudaMemcpyDeviceToHost));  
 
     bool ok = compare(hC, reference, "3D volume addition");
     CUDA_CHECK(cudaFree(dA)); CUDA_CHECK(cudaFree(dB)); CUDA_CHECK(cudaFree(dC));

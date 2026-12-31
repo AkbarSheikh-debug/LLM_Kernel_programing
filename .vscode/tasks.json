@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and run this CUDA file",
+      "type": "shell",
+      "command": "nvcc -O3 ${fileBasename} -o ${fileBasenameNoExtension} -lcublas && ./${fileBasenameNoExtension}",
+      "windows": {
+        "command": "nvcc -O3 ${fileBasename} -o ${fileBasenameNoExtension}.exe -lcublas && .\\${fileBasenameNoExtension}.exe",
+        "options": {
+          "cwd": "${fileDirname}",
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        }
+      },
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "clear": true,
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run this Python file",
+      "type": "shell",
+      "command": "python3 ${fileBasename}",
+      "windows": {
+        "command": "python ${fileBasename}"
+      },
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "presentation": {
+        "clear": true,
+        "focus": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
